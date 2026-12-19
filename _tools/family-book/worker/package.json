@@ -1,0 +1,13 @@
+{
+  "name": "family-book-additions",
+  "private": true,
+  "description": "Shared additions for the family book: stores encrypted additions and photos.",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy",
+    "test": "node test/api_test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

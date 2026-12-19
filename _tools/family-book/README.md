@@ -161,3 +161,9 @@ The folder name, the password page, the number of files, their approximate
 sizes, and when they changed (from git history). The repository is public, so
 the folder name is unlisted, not secret; the password is the protection. Never
 link the folder from the site or list it in a sitemap.
+
+## Shared additions
+
+Relatives add people, notes and photos through a small Cloudflare Worker that
+stores them encrypted. Its code and how to deploy it are in
+[`worker/`](worker/README.md).

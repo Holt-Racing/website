@@ -1,0 +1,21 @@
+name = "keluarga"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+ALLOWED_ORIGINS = "https://holt-racing.github.io,https://holt.racing"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "keluarga"
+database_id = "1c277ba7-ca81-4900-8798-d7c3841394af"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "PHOTOS"
+id = "8595284507bc4ea2afcc3c176d90931a"
+
+[observability]
+enabled = false

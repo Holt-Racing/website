@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="format-detection" content="telephone=no">
+<title>Buku Keluarga</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="gate.css">
+<script src="gate.js" defer></script>
+</head>
+<body>
+<main class="gate">
+  <h1>Buku Keluarga</h1>
+  <hr class="rule">
+  <p class="lead"><span lang="id">Halaman ini dilindungi kata sandi.</span> <span class="en" lang="en">This page is password protected.</span></p>
+
+  <form id="form" class="form" hidden novalidate>
+    <div class="field">
+      <label for="pw"><span lang="id">Kata sandi</span> <span class="sep" aria-hidden="true">/</span> <span class="en" lang="en">Password</span></label>
+      <input id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="error">
+    </div>
+
+    <p class="message is-error" id="error" role="alert"></p>
+
+    <div class="check">
+      <input id="show" type="checkbox">
+      <label for="show"><span lang="id">Tampilkan kata sandi</span> <span class="sep" aria-hidden="true">/</span> <span class="en" lang="en">Show password</span></label>
+    </div>
+
+    <div class="check">
+      <input id="remember" type="checkbox" checked aria-describedby="remember-hint">
+      <label for="remember"><span lang="id">Ingat di perangkat ini</span> <span class="sep" aria-hidden="true">/</span> <span class="en" lang="en">Remember on this device</span></label>
+    </div>
+    <p class="hint" id="remember-hint"><span lang="id">Jangan dicentang di perangkat yang dipakai bersama.</span> <span class="en" lang="en">Leave unticked on a shared device.</span></p>
+
+    <button id="open" type="submit"><span lang="id">Buka</span> <span class="sep" aria-hidden="true">/</span> <span class="en" lang="en">Open</span></button>
+  </form>
+
+  <div class="progress" id="progress" role="progressbar" aria-labelledby="status" hidden></div>
+  <p class="message" id="status" role="status"></p>
+
+  <p class="help" id="help" hidden><span lang="id">Lupa kata sandi? Tanyakan kepada keluarga.</span> <span class="en" lang="en">Forgot the password? Ask the family.</span></p>
+
+  <noscript><p class="message is-error"><span lang="id">Aktifkan JavaScript untuk membuka halaman ini.</span> <span class="en" lang="en">Turn on JavaScript to open this page.</span></p></noscript>
+</main>
+</body>
+</html>

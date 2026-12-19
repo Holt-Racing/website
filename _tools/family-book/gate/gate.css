@@ -1,0 +1,277 @@
+@font-face {
+  font-family: "Courier Prime";
+  src: url("fonts/CourierPrime-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  src: url("fonts/CourierPrime-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f7f4ee;
+  --ink: #1c1b19;
+  --muted: #57524a;
+  --line: #cfc8bb;
+  --red: #c8102e;
+  --red-dark: #9e0c24;
+  --field: #fffdf9;
+  --type: "Courier Prime", "Courier New", Courier, monospace;
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.gate {
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 8vh, 5rem) 1.25rem 3rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--type);
+  font-weight: 700;
+  font-size: clamp(1.875rem, 9vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.rule {
+  width: 3rem;
+  height: 3px;
+  margin: 1rem 0 1.25rem;
+  border: 0;
+  background: var(--red);
+}
+
+.lead {
+  margin: 0 0 1.75rem;
+  font-family: var(--type);
+}
+
+.en {
+  color: var(--muted);
+}
+
+.sep {
+  color: var(--muted);
+}
+
+.lead .en,
+.hint .en,
+.help .en,
+.message .en {
+  display: block;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.field .en {
+  font-weight: 400;
+}
+
+input[type="password"],
+input[type="text"] {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  margin-top: 0.25rem;
+}
+
+.check input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--red);
+}
+
+.check input:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.check label {
+  flex: 1;
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+
+.hint,
+.help {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.hint {
+  margin-left: 2.25rem;
+}
+
+.help {
+  margin-top: 1.5rem;
+}
+
+.hint .en,
+.help .en {
+  color: var(--muted);
+}
+
+button {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--type);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button .en,
+button .sep {
+  color: #fff;
+}
+
+button:hover {
+  background: var(--red-dark);
+}
+
+button[aria-disabled="true"] {
+  background: var(--muted);
+  cursor: progress;
+}
+
+.message {
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+}
+
+.message:empty {
+  display: none;
+}
+
+.message .en {
+  font-weight: 400;
+}
+
+.is-error {
+  color: var(--red);
+}
+
+.is-error .en {
+  color: var(--red);
+}
+
+.progress {
+  position: relative;
+  height: 3px;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.progress::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  background: var(--red);
+  animation: gate-slide 1.2s ease-in-out infinite;
+}
+
+@keyframes gate-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(290%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress::after {
+    width: 100%;
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+@media (forced-colors: active) {
+  .progress::after,
+  .rule {
+    background: CanvasText;
+  }
+  button {
+    border: 2px solid ButtonText;
+  }
+}

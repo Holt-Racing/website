@@ -88,6 +88,17 @@ SITE.logout()                  // forgets the key on this device, shows the pass
 SITE.list()                    // array of every path
 ```
 
+If the app ships a font file identical to one in `gate/fonts/`, load that one
+by plain URL (`fonts/<name>.ttf` resolves to the password page's public copy)
+and leave it out with `--exclude`. Otherwise the leak check finds the app's
+font bytes in the public copy and fails. The family book does this for Courier
+Prime regular and bold:
+
+```sh
+python3 _tools/family-book/encrypt.py --src … --out … --password-file … \
+  --exclude 'fonts/CourierPrime-Regular.ttf' --exclude 'fonts/CourierPrime-Bold.ttf'
+```
+
 Paths are relative to the app folder, for example `media/photo.jpg`. Call
 `SITE.download` from a click handler. Where a browser ignores programmatic
 downloads (some in-app browsers), render an ordinary link instead:

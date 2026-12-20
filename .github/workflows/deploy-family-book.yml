@@ -1,0 +1,98 @@
+# Copies the encrypted family book to the VPS that serves holt.racing.
+#
+# Only the family book's folder is copied. The rest of the server's site is
+# never touched, and the job refuses a destination that is not that folder,
+# because the copy deletes files the folder no longer has.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   VPS_HOST         the server's name, for example box.holt.racing
+#   VPS_USER         the account that owns the destination folder
+#   VPS_SSH_KEY      that account's private deploy key
+#   VPS_KNOWN_HOSTS  the server's host key line, from ssh-keyscan
+#   VPS_PATH         the destination folder, ending in /keluarga-rmuf284ujt
+# Optional repository variables:
+#   VPS_PORT         SSH port, 22 when unset
+#   FAMILY_BOOK_URL  the page's address, used to check the copy
+
+name: Deploy family book
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'keluarga-rmuf284ujt/**'
+      - '.github/workflows/deploy-family-book.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-family-book
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FOLDER: keluarga-rmuf284ujt
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      VPS_PATH: ${{ secrets.VPS_PATH }}
+      VPS_PORT: ${{ vars.VPS_PORT || '22' }}
+      SITE_URL: ${{ vars.FAMILY_BOOK_URL || 'https://holt.racing/keluarga-rmuf284ujt/' }}
+    steps:
+      - name: Check the settings
+        env:
+          HAS_KEY: ${{ secrets.VPS_SSH_KEY != '' }}
+          HAS_KNOWN: ${{ secrets.VPS_KNOWN_HOSTS != '' }}
+        run: |
+          missing=""
+          [ -n "$VPS_HOST" ] || missing="$missing VPS_HOST"
+          [ -n "$VPS_USER" ] || missing="$missing VPS_USER"
+          [ -n "$VPS_PATH" ] || missing="$missing VPS_PATH"
+          [ "$HAS_KEY" = true ] || missing="$missing VPS_SSH_KEY"
+          [ "$HAS_KNOWN" = true ] || missing="$missing VPS_KNOWN_HOSTS"
+          if [ -n "$missing" ]; then
+            echo "::error::Add these repository secrets first:$missing"
+            exit 1
+          fi
+          case "${VPS_PATH%/}" in
+            */"$FOLDER") ;;
+            *) echo "::error::VPS_PATH must be the family book's own folder, ending in /$FOLDER"; exit 1 ;;
+          esac
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: ${{ env.FOLDER }}
+
+      - name: Copy the folder to the server
+        env:
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+          ssh="ssh -i $HOME/.ssh/deploy -p $VPS_PORT -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          rsync -rtz --delete --delay-updates --chmod=D755,F644 -e "$ssh" \
+            "$FOLDER/" "$VPS_USER@$VPS_HOST:${VPS_PATH%/}/"
+          rm -f ~/.ssh/deploy
+
+      - name: Check the live page
+        run: |
+          want=$(sha256sum "$FOLDER/m.bin" | cut -d' ' -f1)
+          for _ in 1 2 3 4 5 6; do
+            got=$(curl -fsSL "${SITE_URL%/}/m.bin" | sha256sum | cut -d' ' -f1) || got=""
+            if [ "$got" = "$want" ]; then
+              curl -fsSL -o /dev/null "${SITE_URL%/}/" && curl -fsSL -o /dev/null "${SITE_URL%/}/gate.js"
+              echo "The live page serves this commit's family book."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::${SITE_URL} does not serve this commit's m.bin"
+          exit 1
